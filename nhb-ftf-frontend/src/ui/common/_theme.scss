@@ -1,0 +1,45 @@
+// Look of the pages: grey canvas, tinted panel headers, brown titles.
+// Only page-chrome tokens live here. Components read them as var(--…).
+// "html:root" outranks the :root blocks every component re-emits.
+
+html:root {
+  // Page
+  --app-shell-bg: #f8f4f2;           // Behind everything (any CSS background)
+  --app-bg: #f2f4f5;                 // Dashboard canvas behind the panels
+  --drawer-bg: #f2f4f5;              // Floating right drawer
+
+  // Panels (views)
+  --panel-radius: 14px;
+  --panel-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.05);
+  --panel-header-bg: #e8e1dc;
+  --panel-title-color: #71533e;
+  // Title text: bold, 15px
+  --panel-title-font: var(--app-font);
+  --panel-title-weight: 700;
+  --panel-title-tracking: normal;
+  --t-view-title-size: 15px;
+  --panel-icon-color: #71533e;
+  --panel-icon-chip-bg: rgba(255, 255, 255, 0.6);      // Light tile on the tinted header
+
+  // Compact header: overrides the shared view spacing in common/_typography.scss.
+  // The icon tile is centred with equal gaps above and to its left.
+  --panel-header-h: clamp(32px, 30.36px + 0.455vw, 42px);
+  --panel-icon-chip-size: min(calc(var(--panel-header-h) - 8px), calc(var(--t-view-title-size) * 1.6));
+  --panel-icon-inset: calc((var(--panel-header-h) - var(--panel-icon-chip-size)) / 2);
+  --panel-header-pad-r: var(--space-2);
+  --text-secondary: #5c4433;
+
+  // Section titles inside a panel (SubTitle)
+  --subtitle-bg: linear-gradient(to right, rgb(205 200 191 / 30%), rgba(205, 200, 191, 0));
+  --subtitle-color: inherit;
+  --subtitle-font: var(--app-font);
+  --subtitle-weight: 600;
+  --subtitle-anchor-radius: 0;
+}
+
+// Short laptop screens: an even more compact header
+@media (max-height: 800px) and (min-width: 1280px) {
+  html:root {
+    --panel-header-h: 32px;
+  }
+}

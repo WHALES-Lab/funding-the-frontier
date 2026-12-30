@@ -1,0 +1,28 @@
+@import "../../../../common/variables";
+
+.chart-part{
+    // Laid out in the normal flow (no fixed height): the chart's lower edge is the box's bottom
+
+    .title-switch-part{
+        display: flex;
+        align-items: center;
+        margin-bottom: var(--space-2);
+        @include text(item-title);
+        justify-content: space-between;
+
+        .temporal-switch{
+            display: flex;
+            align-items: center;
+
+            .temporal-text{
+                margin-right: 5px;
+                color: gray;
+            }
+        }
+    }
+}
+
+// Two stacked charts (Impact Entity View, Grant View): same gap as in every other view
+.chart-part + .chart-part{
+    margin-top: var(--chart-gap);
+}

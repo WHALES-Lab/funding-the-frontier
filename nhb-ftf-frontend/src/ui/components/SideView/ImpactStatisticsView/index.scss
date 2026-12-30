@@ -1,0 +1,146 @@
+@import "../../../common/variables";
+
+.impact-statistics-view-layout-container{
+    position: relative; /* Set relative positioning */
+}
+
+.impact-statistics-view{
+    padding: $panel-body-padding;
+    padding-bottom: 64px; // Keep the last row clear of the floating Apply button
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    // Override global Spin container rules to allow vertical scrolling in this view
+    .ant-spin-nested-loading {
+        height: 100% !important;
+        position: relative;
+    }
+    .ant-spin-container {
+        overflow: visible !important;
+        overflow-y: auto !important;
+    }
+
+    // Floating "Apply" action: bottom-right, inset from the panel edges
+    .impact-statistics-comfirm {
+        position: absolute;
+        // Positioned against the layout container (same box as the Panel)
+        right: var(--panel-pad-x);
+        bottom: var(--panel-pad-x);
+        z-index: 10;
+
+        .ant-btn {
+            height: 34px;
+            padding-inline: 16px;
+            font-size: var(--t-body-size);
+            box-shadow: 0 4px 12px rgba(176, 137, 104, 0.35), 0 1px 2px rgba(0, 0, 0, 0.08);
+        }
+    }
+
+    .impact-statistics-view-radio{
+        position: absolute; /* Set absolute positioning */
+        top: 11px; /* Adjust the top and right values as needed */
+        right: 5px;
+        z-index: 10; /* Make sure it sits above the Panel header */
+        width: 200;
+
+        .radio-button-statistics{
+            border-radius: 8px 0 0 0px  /* Rounded top-left corner for the first button */
+        }
+        .radio-button-pi-list{
+            border-radius: 0 8px 0px 0;  /* Rounded top-right corner for the second button */
+        }
+    }
+
+    .scientific-impact-paper-title{
+        margin-top: 0px;
+        margin-bottom: 5px;
+    }
+
+    .scientific-impact-hit-paper-title{
+        margin-top: 0;   // Gap above comes from .chart-unit-div-container (--chart-gap)
+        margin-bottom: 10px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        margin-left: 24px;
+    }
+
+    .scientific-impact-distruptive-paper-title{
+        margin-top: 0;   // Gap above comes from .chart-unit-div-container (--chart-gap)
+        margin-bottom: 10px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        margin-left: 24px;
+    }
+
+    .marketplace-impact-title{
+        margin-top: 0;   // Gap above comes from .chart-unit-div-container (--chart-gap)
+        margin-bottom: 5px;
+    }
+
+    .medicine-impact-title{
+        margin-top: 0;   // Gap above comes from .chart-unit-div-container (--chart-gap)
+        margin-bottom: 5px;
+    }
+
+    // Two stacked charts: from the chart's lower edge (its grey background) to the next
+    // title, the same --chart-gap as in every other view
+    .chart-unit-div-container + .chart-unit-div-container{
+        margin-top: var(--chart-gap);
+    }
+
+    .direct-impact-subview{
+        margin-bottom: 20px;
+    }
+
+    .indirect-impact-subview{
+        margin-bottom: 20px;
+    }
+
+    .indirect-marketplace-impact-title{
+        margin-top: 0px;
+        margin-bottom: 5px;
+    }
+
+    .indirect-medicine-impact-title{
+        margin-top: 0;   // Gap above comes from .chart-unit-div-container (--chart-gap)
+        margin-bottom: 5px;
+    }
+
+    .indirect-policy-impact-title{
+        margin-top: 0;   // Gap above comes from .chart-unit-div-container (--chart-gap)
+        margin-bottom: 5px;
+    }
+
+    .indirect-newsfeed-impact-title{
+        margin-top: 0;   // Gap above comes from .chart-unit-div-container (--chart-gap)
+        margin-bottom: 5px;
+    }
+
+
+    .ant-checkbox-wrapper {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      margin-right: 10px;
+
+      .ant-checkbox-label {
+        @include text(item-title);
+      }
+    }
+}
+
+.ant-checkbox-label {
+  @include text(item-title);
+}
+
+// The floating Apply button is positioned against the layout container, so the
+// folded panel's overflow doesn't clip it: hide it explicitly while folded.
+.impact-statistics-view-layout-container:has(.panel.is-folded) .impact-statistics-comfirm {
+    display: none;
+}

@@ -1,0 +1,19 @@
+@import "../../../common/variables";
+
+.query-view{
+    // Even inner gutter on both sides so controls never touch the panel edge
+    padding: var(--panel-pad-top) var(--panel-pad-x) max(var(--space-4), var(--panel-pad-bottom));
+    box-sizing: border-box;
+    text-align: left;
+
+    // Section spacing comes from the shared rhythm tokens (--section-gap etc.)
+}
+
+.comfirm-button{
+    margin-top: var(--section-gap);
+
+    .ant-btn {
+        width: 100%;
+        height: 36px;
+    }
+}

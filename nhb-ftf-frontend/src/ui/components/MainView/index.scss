@@ -1,0 +1,111 @@
+@import "../../common/variables";
+
+.main-view-layout {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+
+  .summary-div {
+    flex: 0 0 auto; // Don't grow, don't shrink, use natural height
+    position: relative;
+    z-index: 1;
+  }
+
+  .graph-div {
+    flex: 1; // Take up remaining space
+    position: relative;
+    z-index: 1;
+
+    .mainview-svg {
+      cursor: grab; // Show a draggable cursor
+
+      &:active {
+        cursor: grabbing; // Cursor while dragging
+      }
+
+      // Ensure the SVG can receive all pointer events
+      pointer-events: all;
+
+      // Prevent text selection from interfering with dragging
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+
+      // Improve the zoom experience on touch devices
+      touch-action: none;
+
+      // Phones/tablets (stacked layout): let vertical swipes scroll the page.
+      // Behaviour only — no visual change.
+      @media (max-width: 1023px) {
+        touch-action: pan-x pan-y;
+      }
+    }
+  }
+
+  .interaction-notation-div {
+    z-index: 1000;
+    font-size: var(--t-mainview-notation-size);
+    color: #666;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+
+    cursor: pointer;
+
+    .interaction-notation-title {
+      font-weight: 600;
+      line-height: 2;
+      cursor: pointer;
+      position: relative;
+      z-index: 2;
+    }
+
+    .interaction-notation-items {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transition: max-height 1s ease-out, opacity 1s ease-out;
+
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+
+    &:hover .interaction-notation-items {
+      max-height: 200px; // Adjust based on content height
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .interaction-notation-item {
+      line-height: 1.5;
+      padding: 1px 0;
+    }
+  }
+}
+// Prediction level dialog (Modal.confirm, rendered outside the app's ConfigProvider): app theme for its buttons
+.ftf-themed-confirm {
+  .ant-btn-primary {
+    background-color: #7F5539;
+    &:not(:disabled):hover {
+      background-color: var(--ui-accent-hover);
+    }
+    &:not(:disabled):active {
+      background-color: #6b4730;
+    }
+  }
+  .ant-btn-default:not(:disabled):hover {
+    color: #7F5539;
+    border-color: var(--ui-accent);
+  }
+}

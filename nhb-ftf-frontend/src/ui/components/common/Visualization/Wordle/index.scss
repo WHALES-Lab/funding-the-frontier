@@ -1,0 +1,28 @@
+@import "../../../../common/variables";
+
+.wordle {
+  position: fixed;
+  z-index: 10;
+  transition: all 0.5s;
+
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  justify-content: flex-start;
+
+  }
+
+#wordle_border {
+  stroke: $base-color; // Set the color value directly
+  stroke-width: 4px; // Set the width directly
+}
+
+.wordle_words{
+  fill: $base-color;
+  fill-opacity: 0.8;
+}
+
+.wordle_sparkline{
+  stroke: $button-color; 
+}

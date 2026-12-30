@@ -1,0 +1,398 @@
+// Modern Ant Design control skin. Imported once from App.scss; dashboard controls are scoped to `.layout .body`, floating layers are styled globally.
+
+:root {
+  // Control fill colour: the theme's medium brown ($base-color, same as the
+  // top bar). Dark brown is kept only for small text, where it is needed for
+  // >= 4.5:1 contrast.
+  --ui-accent: #b08968;
+  --ui-accent-hover: #9c7656;
+  --ui-accent-soft: rgba(176, 137, 104, 0.16);
+  --ui-accent-ring: rgba(176, 137, 104, 0.32);
+  --ui-accent-text: #7f5539;
+
+  --ui-label: #1d1d1f;
+  --ui-label-2: rgba(60, 60, 67, 0.78);
+  --ui-label-3: rgba(60, 60, 67, 0.45);
+  --ui-separator: rgba(60, 60, 67, 0.16);
+
+  --ui-fill: rgba(120, 120, 128, 0.12);
+  --ui-fill-hover: rgba(120, 120, 128, 0.18);
+  --ui-fill-pressed: rgba(120, 120, 128, 0.24);
+  --ui-bg-grouped: #f2f2f5;
+  --ui-bg-card: #ffffff;
+
+  --ui-radius-sm: 8px;
+  --ui-radius: 10px;
+  --ui-radius-md: 14px;
+  --ui-radius-pill: 999px;
+
+  --ui-shadow-card: 0 0 0 0.5px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.05);
+  --ui-shadow-thumb: 0 1px 2px rgba(0, 0, 0, 0.12), 0 3px 8px rgba(0, 0, 0, 0.06);
+  --ui-shadow-knob: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.2);
+  --ui-shadow-float: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 10px 30px rgba(0, 0, 0, 0.14);
+
+  --ui-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --ui-dur-fast: 0.15s;
+  --ui-dur: 0.25s;
+
+  --ui-font: var(--app-font);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --ui-dur-fast: 0.01ms; --ui-dur: 0.01ms; }
+}
+
+.layout .body {
+  background: var(--app-bg);
+
+  // Panels --
+  // Shape comes from the theme tokens (_theme.scss)
+  .panel {
+    border-radius: var(--panel-radius);
+    box-shadow: var(--panel-shadow);
+    background-color: var(--ui-bg-card);
+  }
+
+  // A section is any block whose first child is a SubTitle; all views share the spacing tokens.
+  .panel-body {
+    .subtitle-main-div {
+      margin-top: 0;
+      margin-bottom: var(--section-title-gap);
+    }
+    div:has(> .subtitle-main-div) {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+    div:has(> .subtitle-main-div) ~ div:has(> .subtitle-main-div) {
+      margin-top: var(--section-gap);
+    }
+    // Form items inside sections share the item gap
+    .ant-form-item { margin-bottom: var(--item-gap); }
+    .ant-form-item:last-child { margin-bottom: 0; }
+  }
+
+  // Form labels --
+  .ant-form-item-label > label {
+    @include text(item-title);
+  }
+  .ant-form-vertical .ant-form-item-label {
+    padding-bottom: var(--field-label-gap);
+  }
+
+  // Select --
+  .ant-select:not(.ant-select-customize-input) .ant-select-selector {
+    background-color: var(--ui-fill) !important;
+    border-color: transparent !important;
+    border-radius: var(--ui-radius) !important;
+    box-shadow: none !important;
+    transition: background-color var(--ui-dur-fast) ease, box-shadow var(--ui-dur-fast) ease;
+  }
+  .ant-select:not(.ant-select-disabled):hover .ant-select-selector {
+    background-color: var(--ui-fill-hover) !important;
+  }
+  .ant-select-focused:not(.ant-select-disabled) .ant-select-selector,
+  .ant-select-open .ant-select-selector {
+    background-color: var(--ui-bg-card) !important;
+    border-color: var(--ui-accent) !important;
+    box-shadow: 0 0 0 3px var(--ui-accent-ring) !important;
+  }
+  .ant-select-selection-item,
+  .ant-select-selection-placeholder,
+  .ant-select-selection-search-input {
+    text-align: left;              // .App centers text; controls should not
+    font-size: var(--t-control-text-size);
+  }
+  .ant-select-selection-item { color: var(--ui-label); font-weight: 400; }
+  .ant-select-arrow { color: var(--ui-label-3); }
+
+  // Slider --
+  .ant-slider {
+    margin-inline: 10px;           // Room for the knob, never touches the edge
+    margin-block: var(--space-2);
+
+    .ant-slider-rail {
+      height: 4px;
+      border-radius: var(--ui-radius-pill);
+      background-color: var(--ui-fill-hover);
+    }
+    .ant-slider-track {
+      height: 4px;
+      border-radius: var(--ui-radius-pill);
+      background-color: var(--ui-accent) !important;
+    }
+    .ant-slider-handle {
+      width: 20px;
+      height: 20px;
+      inset-block-start: -4px;
+
+      &::before {                  // Enlarged hit area (44px)
+        inset-inline-start: -12px;
+        inset-block-start: -12px;
+        width: 44px;
+        height: 44px;
+      }
+      &::after {
+        width: 20px;
+        height: 20px;
+        inset-inline-start: 0;
+        inset-block-start: 0;
+        background-color: #fff;
+        box-shadow: var(--ui-shadow-knob) !important;
+        transition: transform var(--ui-dur-fast) var(--ui-ease);
+      }
+      &:hover::after,
+      &:focus::after,
+      &.ant-slider-handle-dragging::after {
+        width: 20px;
+        height: 20px;
+        inset-inline-start: 0;
+        inset-block-start: 0;
+        transform: scale(1.1);
+        box-shadow: 0 0 0 4px var(--ui-accent-ring), var(--ui-shadow-knob) !important;
+      }
+    }
+  }
+
+  // Radio buttons → segmented control --
+  .ant-radio-group:has(> .ant-radio-button-wrapper) {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    gap: 0;
+    border-radius: 9px;
+    background-color: rgba(118, 118, 128, 0.12);
+  }
+  .ant-radio-button-wrapper {
+    height: 26px;
+    line-height: 26px;
+    padding-inline: 12px;
+    border: none !important;
+    border-radius: 7px !important;
+    background: transparent;
+    color: var(--ui-label-2);
+    font-size: var(--t-control-text-size);
+    font-weight: 400;
+    box-shadow: none !important;
+    transition: background-color var(--ui-dur) var(--ui-ease), color var(--ui-dur) var(--ui-ease),
+      box-shadow var(--ui-dur) var(--ui-ease);
+
+    &::before { display: none !important; }   // antd divider line
+    &:hover { color: var(--ui-label); }
+
+    &.ant-radio-button-wrapper-checked {
+      background-color: #fff;
+      color: var(--ui-label);
+      font-weight: 400;   // Regular; the selected option is marked by the white thumb
+      box-shadow: var(--ui-shadow-thumb) !important;
+    }
+  }
+
+  // Checkbox --
+  .ant-checkbox-inner {
+    border-radius: 6px;
+    border-width: 1.5px;
+    border-color: rgba(60, 60, 67, 0.3);
+    transition: background-color var(--ui-dur-fast) ease, border-color var(--ui-dur-fast) ease;
+  }
+  .ant-checkbox-checked .ant-checkbox-inner,
+  .ant-checkbox-wrapper:not(.ant-checkbox-wrapper-disabled):hover .ant-checkbox-checked:not(.ant-checkbox-disabled) .ant-checkbox-inner {
+    background-color: var(--ui-accent);
+    border-color: var(--ui-accent);
+  }
+  .ant-checkbox-wrapper:not(.ant-checkbox-wrapper-disabled):hover .ant-checkbox-inner,
+  .ant-checkbox:not(.ant-checkbox-disabled):hover .ant-checkbox-inner {
+    border-color: var(--ui-accent);
+  }
+  .ant-checkbox-checked::after { border-radius: 6px; }
+  .ant-checkbox-wrapper,
+  .ant-radio-wrapper { color: var(--ui-label); font-size: var(--t-body-size); }
+
+  // Button --
+  .ant-btn {
+    border-radius: var(--ui-radius);
+    font-size: var(--t-body-size);
+    font-weight: 600;
+    box-shadow: none;
+    transition: background-color var(--ui-dur-fast) ease, transform var(--ui-dur-fast) var(--ui-ease),
+      opacity var(--ui-dur-fast) ease;
+
+    &:active:not(:disabled) { transform: scale(0.97); }
+  }
+  // Default buttons → "tinted" style: soft fill, no outline
+  .ant-btn-default:not(.ant-btn-dangerous) {
+    background-color: var(--ui-fill);
+    border-color: transparent;
+    color: var(--ui-label);
+
+    &:not(:disabled):hover {
+      background-color: var(--ui-fill-hover);
+      border-color: transparent;
+      color: var(--ui-label);
+    }
+    &:not(:disabled):active { background-color: var(--ui-fill-pressed); }
+  }
+  // Primary buttons → prominent brand fill
+  .ant-btn-primary:not(.ant-btn-dangerous) {
+    background-color: var(--ui-accent);
+    border-color: var(--ui-accent);
+    color: #fff;
+
+    &:not(:disabled):hover {
+      background-color: var(--ui-accent-hover);
+      border-color: var(--ui-accent-hover);
+      color: #fff;
+    }
+  }
+  .ant-btn-circle { border-radius: var(--ui-radius-pill); }
+  // Floating circular action buttons get a little elevation
+  .ant-btn-circle.ant-btn-default {
+    background-color: #fff;
+    box-shadow: var(--ui-shadow-thumb);
+  }
+
+  // Inputs --
+  .ant-input,
+  .ant-input-affix-wrapper {
+    font-size: var(--t-body-size);
+    background-color: var(--ui-fill);
+    border-color: transparent;
+    border-radius: var(--ui-radius);
+
+    &:hover { background-color: var(--ui-fill-hover); border-color: transparent; }
+    &:focus,
+    &.ant-input-affix-wrapper-focused {
+      background-color: var(--ui-bg-card);
+      border-color: var(--ui-accent);
+      box-shadow: 0 0 0 3px var(--ui-accent-ring);
+    }
+  }
+
+  .ant-pagination {
+    display: inline-flex;
+    align-items: center;
+    // Same box as a small Select: 24px tall, --ui-radius corners, --ui-fill track
+    box-sizing: border-box;
+    height: 24px;
+    gap: 2px;
+    padding: 2px;
+    border-radius: var(--ui-radius);
+    background-color: var(--ui-fill);
+    font-size: var(--t-body-size);
+
+    .ant-pagination-item,
+    .ant-pagination-prev,
+    .ant-pagination-next,
+    .ant-pagination-jump-prev,
+    .ant-pagination-jump-next {
+      min-width: 22px;
+      height: 20px;
+      line-height: 20px;
+      margin: 0;
+      border: none;
+      border-radius: var(--ui-radius-sm);
+      background: transparent;
+      transition: background-color var(--ui-dur) var(--ui-ease), box-shadow var(--ui-dur) var(--ui-ease);
+    }
+
+    .ant-pagination-item a {
+      padding: 0 6px;
+      color: var(--ui-label-2);
+      font-weight: 400;
+    }
+    .ant-pagination-item:not(.ant-pagination-item-active):hover {
+      background-color: var(--ui-fill-hover);
+      a { color: var(--ui-label); }
+    }
+    .ant-pagination-item-active {
+      background-color: #fff;
+      box-shadow: var(--ui-shadow-thumb);
+      a { color: var(--ui-label); font-weight: 400; }
+      &:hover a { color: var(--ui-label); }
+    }
+
+    .ant-pagination-prev .ant-pagination-item-link,
+    .ant-pagination-next .ant-pagination-item-link {
+      border-radius: var(--ui-radius-sm);
+      color: var(--ui-label-2);
+      background: transparent;
+    }
+    .ant-pagination-prev:not(.ant-pagination-disabled):hover .ant-pagination-item-link,
+    .ant-pagination-next:not(.ant-pagination-disabled):hover .ant-pagination-item-link {
+      background-color: var(--ui-fill-hover);
+      color: var(--ui-label);
+    }
+    .ant-pagination-disabled .ant-pagination-item-link {
+      color: var(--ui-label-3);
+    }
+
+    .ant-pagination-jump-prev,
+    .ant-pagination-jump-next {
+      .ant-pagination-item-ellipsis { color: var(--ui-label-3); }
+      .ant-pagination-item-link-icon { color: var(--ui-accent-text); }
+    }
+
+    .ant-pagination-item:has(:focus-visible),
+    .ant-pagination-item-link:focus-visible {
+      outline: 2px solid var(--ui-accent);
+      outline-offset: 1px;
+    }
+  }
+
+  // Small text: marks, hints --
+  .ant-slider-mark-text,
+  .ant-empty-description,
+  .ant-spin-text {
+    @include text(caption);
+  }
+
+  // Keyboard focus --
+  .ant-btn:focus-visible,
+  .ant-radio-button-wrapper:has(:focus-visible),
+  .ant-checkbox-wrapper:has(:focus-visible) .ant-checkbox-inner {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+  }
+}
+
+// Floating layers
+.ant-select-dropdown {
+  padding: 6px;
+  border-radius: var(--ui-radius-md);
+  box-shadow: var(--ui-shadow-float);
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+
+  .ant-select-item {
+    border-radius: var(--ui-radius-sm);
+    font-size: var(--t-control-text-size);
+    text-align: left;
+    color: var(--ui-label);
+  }
+  .ant-select-item-option-active:not(.ant-select-item-option-disabled) {
+    background-color: var(--ui-fill);
+  }
+  .ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+    background-color: var(--ui-accent-soft);
+    color: var(--ui-accent-text);
+    font-weight: 400;  // Regular; the selected option is marked by its tint
+  }
+}
+
+.ant-tooltip .ant-tooltip-inner {
+  border-radius: var(--ui-radius-sm);
+  padding: 6px 10px;
+  font-size: var(--t-body-size);
+  background-color: rgba(28, 28, 30, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ant-popover:not(.ant-tour) .ant-popover-inner {
+  border-radius: var(--ui-radius-md);
+  padding: 12px 14px;
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: var(--ui-shadow-float);
+}

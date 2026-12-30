@@ -1,0 +1,19 @@
+/* index.scss (in the same directory as OptimizedBubbleTreemap) */
+@keyframes fadeInAppear {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* 400ms can be adjusted as needed; ease-out feels more natural */
+.fade-in-appear {
+  opacity: 0;                 /* Initially transparent */
+  animation: fadeInAppear 0.4s ease-out forwards;
+}
+
+/* Accessibility: show directly when the user prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-appear {
+    animation: none;
+    opacity: 1;
+  }
+}

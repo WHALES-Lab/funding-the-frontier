@@ -1,0 +1,295 @@
+@import "../../../common/variables";
+
+.pi-view-layout-container{
+    position: relative; /* Set relative positioning */
+}
+
+.pi-view{
+    padding: $panel-body-padding;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    // Override global Spin container rules to allow vertical scrolling in this view
+    .ant-spin-nested-loading {
+      height: 100% !important;
+      position: relative;
+    }
+    .ant-spin-container {
+        overflow: visible !important;
+        overflow-y: auto !important;
+    }
+
+    .pi-view-radio{
+        position: absolute; /* positioned in the Panel header (layout container is relative) */
+        // Vertically centred in the header
+        // Matches the header dropdowns (.panel-select, antd small Select):
+        // 24px tall, same right inset as .panel-header's padding, same font & radius
+        top: calc((var(--panel-header-h) - 24px) / 2);
+        // Left of the fold toggle (panel-icon-button: --hit-target wide, header gap --space-2)
+        right: calc(var(--panel-header-pad-r) + var(--hit-target) + var(--space-2));
+        z-index: 10; /* Make sure it is above the panel header */
+        display: flex;
+        align-items: center;
+
+        .ant-radio-button-wrapper {
+            height: 24px;
+            line-height: 22px;
+            padding-inline: 8px;
+            font-size: var(--t-control-text-size);
+        }
+        .ant-radio-button-wrapper:first-child {
+            border-start-start-radius: 4px;
+            border-end-start-radius: 4px;
+        }
+        .ant-radio-button-wrapper:last-child {
+            border-start-end-radius: 4px;
+            border-end-end-radius: 4px;
+        }
+    }
+
+    .demographic-part{
+        .demographic-part-content{
+            container-type: inline-size;
+            display: flex;
+            flex-direction: column;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            align-items: flex-start;
+
+
+            // Gender and Career Age always sit side by side (two equal columns)
+            // at every width; title, legend and chart stay together per column.
+            // PIView sizes the Science Metric charts as 2 × the Gender
+            // column width, so this two-column layout is assumed there too.
+            .radar-chart-part{
+              width: 100%;
+              display: flex;
+              flex-direction: row;
+              flex-wrap: nowrap;
+              justify-content: space-between;
+              // Both columns stretch to the taller one; the legend then grows to fill
+              // the extra space, so the charts sit on the same line even when one
+              // legend wraps to two rows and the other doesn't
+              align-items: stretch;
+              gap: 4%;
+
+              .gender-part, .career-age-part {
+                flex: 1 1 0;
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+              }
+
+              .demographic-donut-radar-graph{
+                flex: 1 0 auto;
+                align-self: stretch;
+                display: flex;
+                flex-direction: column;
+
+                .gender-donut-radar-chart, .career-age-donut-radar-chart{
+                  flex: 0 0 auto;
+                }
+
+
+                .gender-donut-radar-chart{
+
+                }
+
+                .career-age-donut-radar-chart{
+
+                }
+
+                .donut-chart {
+                    /* Adjust the position and size of the donut chart */
+                    top: 0;
+                    left: 0;
+                    /* Width and height can be adjusted as needed */
+                }
+                .radar-chart {
+                    /* Adjust the position and size of the radar chart */
+                    /* Use the 'transform' property to fine-tune the position so the centers overlap */
+                    top: 41%;
+                    left: 49%;
+                    transform: translate(-50%, -50%);
+                    pointer-events: none; /* Let mouse events pass through the container */
+                    /* Width and height can be adjusted as needed */
+                }
+                .legend {
+                    flex: 1 0 auto;   // Absorbs the height difference between the two columns
+                    align-content: flex-start;
+                    max-width: 100%;
+                    min-height: 36px;   // Grows if items wrap in a narrow column
+                    gap: var(--space-2) 10px;   // 8px between wrapped legend rows, 10px between items
+                    display: flex;
+                    flex-direction: row;
+                    flex-wrap: wrap;
+                    justify-content: flex-start; /* Distribute legend items evenly with space around them */
+                    align-items: flex-start;
+                    margin-bottom: var(--space-4);
+                }
+                .legend-item {
+                  display: flex;
+                  align-items: center;
+                  justify-content: flex-start;
+                }
+                .legend-color {
+                  width: 11px; /* Width of the color box */
+                  height: 9px; /* Height of the color box */
+                  margin-right: 5px; /* Spacing between color box and text */
+                  opacity: 60%;;
+                }
+                .legend-name {
+                  /* Styling for the attribute name text */
+                  @include text(legend);
+                  font-family: var(--app-font);
+                }
+              }
+            }
+
+
+
+            .demographic-title{
+                text-align: left;
+                @include text(item-title);
+                line-height: var(--lh-tight);
+                margin-bottom: var(--space-4);   // 16px: chart title -> legend
+            }
+
+
+
+            .demographic-bar-graph{
+            }
+        }
+    }
+
+    // Gap between two stacked charts, from the chart's lower edge to the next title (--chart-gap).
+    // Both edges are the element's own bottom: the bar chart's bars sit flush at the bottom,
+    // and the area chart draws a grey background over its whole SVG.
+    .demographic-part .bar-chart-div + .bar-chart-div,
+    .science-metric-part .science-metric-part-content .chart-div + .chart-div{
+        margin-top: var(--chart-gap);
+    }
+
+    .science-metric-part{
+        .science-metric-part-content{
+
+            .science-metric-graph{
+                margin-top: 0;
+                margin-bottom: 0;
+
+                // Block, so the inline SVG adds no baseline gap below it and the
+                // spacing stays a fixed number
+                svg{
+                    display: block;
+                }
+            }
+
+            .science-metric-title{
+                text-align: left;
+                @include text(item-title);
+                line-height: var(--lh-tight);
+                margin-bottom: var(--space-4);   // 16px: chart title -> chart
+            }
+        }
+    }
+
+    .pi-list-subview {
+        .download-button-part {
+            float: left;
+            width: 96%;
+            margin: 16px 16px 16px 0;
+            display: flex;
+            justify-content: flex-end;
+        }
+    }
+
+    // Sort / filter dropdowns: an antd vertical Form like the Query View, so labels and
+    // spacing come from the same rules (_antd-modern.scss)
+    .card-list-sort{
+      width: 100%;
+      max-width: 520px;
+      box-sizing: border-box;
+      padding: 0 4px;
+      margin-bottom: var(--item-gap);
+      text-align: left;
+    }
+
+    // Same width / height / radius as the dropdowns above
+    .card-list-pagination{
+      width: 100%;
+      max-width: 520px;
+      box-sizing: border-box;
+      padding: 0 4px;
+      margin-bottom: var(--item-gap);
+
+      .ant-pagination{
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+
+        // antd's clearfix pseudo-elements would count as flex items under space-between and
+        // push the next arrow away from the right edge: drop them so both arrows sit symmetrically
+        &::before,
+        &::after{
+          display: none;
+        }
+      }
+    }
+
+    .card-list{
+    }
+
+    // Charts inside a section: one item gap between them, none above the first
+    // (the section title already ends with --section-title-gap)
+    .chart-div{
+      margin-top: var(--item-gap);
+      margin-bottom: 0;
+    }
+    .chart-div:first-child{
+      margin-top: 0;
+    }
+}
+
+// The Statistics/List switch is positioned against the layout container, so the
+// folded panel doesn't clip it: hide it explicitly while folded.
+.pi-view-layout-container:has(.panel.is-folded) .pi-view-radio {
+    display: none;
+}
+
+// Mode line (Historical Facts / Investment Recommendation) at the top of the statistics and list pages
+.pi-view-mode-header {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 2px 4px 0 4px;
+  margin-bottom: var(--space-4);   // 16px: mode line -> first section
+  text-align: left;
+  @include text(body);
+  line-height: 16px;
+  .pi-view-mode-title {
+    font-weight: normal;
+  }
+  .pi-view-mode-help {
+    margin-left: 4px;
+    color: grey;
+    cursor: help;
+  }
+}
+.pi-view-mode-explanation {
+  width: 100%;
+  max-width: 520px;
+  box-sizing: border-box;
+  padding: 2px 4px;
+  text-align: left;
+  @include text(caption);
+  line-height: 15px;
+}
+.pi-view-empty-hint {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px;
+  text-align: left;
+  @include text(caption);
+}

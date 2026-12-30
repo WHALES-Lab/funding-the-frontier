@@ -1,0 +1,164 @@
+// Text roles: how each kind of text looks. Components pick a role: `@include text(item-title);`
+// Title levels: 1 view-title, 2 section-title, 3 item-title. Sizes follow Material 3 / Apple HIG / Ant Design
+// and grow from a 1280px to a 1920px window. _theme.scss overrides some of the variables.
+
+:root {
+  // View title (Panel header: Query View, Grant View, ...)
+  --t-view-title-size: clamp(16px, 8px + 0.625vw, 20px);       // 16 -> 20
+  --t-view-title-weight: var(--panel-title-weight);
+  --t-view-title-font: var(--panel-title-font);
+  --t-view-title-tracking: var(--panel-title-tracking);
+  --t-view-title-color: var(--panel-title-color);
+
+  // Section title inside a view (SubTitle: Demographic, Science Metric, ...)
+  --t-section-title-size: clamp(15px, 11px + 0.3125vw, 17px);  // 15 -> 17
+  --t-section-title-weight: var(--subtitle-weight);
+  --t-section-title-font: var(--subtitle-font);
+  --t-section-title-color: var(--subtitle-color);
+
+  // Level 3: one field or chart inside a section. One style everywhere: the Query View
+  // field labels (Start Year, Country), PI View chart titles (Gender, University),
+  // Impact Entity View chart titles (Assignee, Phase), Impact Type View options.
+  --t-item-title-size: clamp(12px, 10px + 0.15625vw, 13px);     // 12 -> 13
+  --t-item-title-weight: 500;
+  --t-item-title-color: var(--ui-label-2);
+
+  // Label next to or above a control (Rank By, ...): same as a level-3 title
+  --t-control-label-size: var(--t-item-title-size);
+  --t-control-label-weight: var(--t-item-title-weight);
+  --t-control-label-color: var(--t-item-title-color);
+
+  // Text inside dropdowns (selected value and menu options): same size as a level-3 title,
+  // so a field label and its dropdown read as one unit
+  --t-control-text-size: var(--t-item-title-size);
+
+  // Heading of a card (PI card name, Summary table, context menu)
+  --t-card-title-size: clamp(14px, 12px + 0.15625vw, 15px);     // 14 -> 15
+  --t-card-title-weight: 600;
+  --t-card-title-color: var(--ui-label);
+
+  // Body text, list items, option text
+  --t-body-size: clamp(13px, 11px + 0.15625vw, 14px);           // 13 -> 14
+
+  // Chart legend items (Male, Female, Junior, ...)
+  --t-legend-size: 12px;
+  --t-legend-color: var(--ui-label-2);
+
+  // Help and explanation lines, empty-data hints
+  --t-caption-size: 12px;
+  --t-caption-color: var(--ui-label-2);
+
+  // Table header cells (Summary table: FUNDING AMOUNT, NUM OF GRANTS, ...)
+  --t-table-header-size: 12px;
+  --t-table-header-weight: 600;
+  --t-table-header-tracking: 0.5px;
+  --t-table-header-color: var(--ui-label-2);
+
+  // Impact Landscape View (main view)
+  // SVG text is in canvas units and scales with the canvas, so these are fixed numbers.
+  // The values are the ones the components used before, so the view looks the same; tune them here.
+  --t-svg-entity-label-size: 14px;       // Impact type label of a bubble group (patent, policy, ...)
+  --t-svg-leaf-label-size: 14px;         // Topic label inside a bubble (A61K, Medicaid, ...)
+  --t-svg-glyph-label-size: 10px;        // Grant group code under a prediction glyph (3101, ...)
+  --t-svg-glyph-count-label-size: 8px;   // Grant group code next to an impact count glyph
+  --t-svg-glyph-axis-label-size: 8px;    // Axis names of an RCI glyph
+  --t-mainview-notation-size: 9px;       // "Interaction Notation" box in the corner
+
+
+  // View (Panel) spacing: one gutter for the whole view
+  // The gutter is the white space between the view's edge and everything inside it:
+  // left and right of the content, above and left of the title icon, below the content.
+  // So the title icon, the section titles and every control start on the same left line.
+  --panel-gutter: clamp(20px, 12px + 0.625vw, 24px);         // 20 -> 24
+  --panel-pad-x: var(--panel-gutter);                        // Content: left and right
+  --panel-pad-top: var(--space-2);                           // Content: below the header (which already ends with a gutter)
+  --panel-pad-bottom: var(--panel-gutter);                   // Content: bottom
+  --panel-header-pad-r: calc(var(--panel-gutter) - 4px);     // Header right; the fold toggle's glyph sits ~4px inside its hit box
+
+  // Cards inside a view (PI cards, Summary table): the medium control radius, so they match
+  // the other rounded boxes
+  --card-radius: var(--ui-radius-md);
+
+  // Vertical rhythm inside a view, on the 8px grid (the same in every view)
+  --section-gap: 40px;          // Between two sections (Grant -> Funding Agency, Demographic -> Science Metric)
+  --section-title-gap: 24px;    // Between a section title (SubTitle) and its first content
+  --item-gap: 16px;             // Between items inside a section (fields, charts)
+  --chart-gap: 32px;            // From a chart's lower edge to the next chart's title (stacked charts, every view)
+  --field-label-gap: 4px;       // Between a field's label and its control (Query View, PI list dropdowns)
+
+  // View title icon tile (Panel header)
+  --panel-icon-chip-size: calc(var(--t-view-title-size) * 1.4);   // ~22 -> 28
+  --panel-icon-glyph-size: calc(var(--panel-icon-chip-size) * 0.55);
+  // Same gap above and to the left of the tile (both one gutter): the header is the tile
+  // plus a gutter above and below it.
+  --panel-icon-inset: var(--panel-gutter);
+  --panel-header-h: calc(var(--panel-icon-chip-size) + 2 * var(--panel-gutter));
+  // Nested corners: inner radius = panel radius - inset, floored at 6px. For a round tile use 50%.
+  --panel-icon-chip-radius: max(6px, calc(var(--panel-radius) - var(--panel-icon-inset)));
+}
+
+// Short laptop screens (e.g. 1366x768): a smaller gutter keeps more room for the charts
+@media (max-height: 800px) and (min-width: 1280px) {
+  :root {
+    --panel-gutter: 16px;
+  }
+}
+
+// Properties each role sets. A role leaves out what it should inherit (e.g. body text keeps its colour).
+$text-roles: (
+  view-title: (
+    font-size: var(--t-view-title-size),
+    font-weight: var(--t-view-title-weight),
+    font-family: var(--t-view-title-font),
+    letter-spacing: var(--t-view-title-tracking),
+    color: var(--t-view-title-color),
+  ),
+  section-title: (
+    font-size: var(--t-section-title-size),
+    font-weight: var(--t-section-title-weight),
+    font-family: var(--t-section-title-font),
+    color: var(--t-section-title-color),
+  ),
+  item-title: (
+    font-size: var(--t-item-title-size),
+    font-weight: var(--t-item-title-weight),
+    color: var(--t-item-title-color),
+  ),
+  card-title: (
+    font-size: var(--t-card-title-size),
+    font-weight: var(--t-card-title-weight),
+    color: var(--t-card-title-color),
+  ),
+  control-label: (
+    font-size: var(--t-control-label-size),
+    font-weight: var(--t-control-label-weight),
+    color: var(--t-control-label-color),
+  ),
+  body: (
+    font-size: var(--t-body-size),
+  ),
+  legend: (
+    font-size: var(--t-legend-size),
+    color: var(--t-legend-color),
+  ),
+  caption: (
+    font-size: var(--t-caption-size),
+    color: var(--t-caption-color),
+  ),
+  table-header: (
+    font-size: var(--t-table-header-size),
+    font-weight: var(--t-table-header-weight),
+    letter-spacing: var(--t-table-header-tracking),
+    color: var(--t-table-header-color),
+    text-transform: uppercase,
+  ),
+);
+
+@mixin text($role) {
+  @if not map-has-key($text-roles, $role) {
+    @error "Unknown text role `#{$role}`. Known roles: #{map-keys($text-roles)}";
+  }
+  @each $property, $value in map-get($text-roles, $role) {
+    #{$property}: $value;
+  }
+}

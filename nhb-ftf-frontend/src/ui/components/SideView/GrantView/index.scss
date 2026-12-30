@@ -1,0 +1,76 @@
+@import "../../../common/variables";
+
+.grant-topic-scatterplot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.grant-view-layout-container{
+    position: relative; /* Set relative positioning */
+}
+
+.grant-view{
+    width: 100%;
+    height: 100%;
+
+    // Floating "Filter" action: same look as the Impact Statistics view's Apply button
+    .grant-view-confirm {
+        position: absolute;
+        // Positioned against the layout container (same box as the Panel)
+        right: var(--panel-pad-x);
+        bottom: var(--panel-pad-x);
+        z-index: 10;
+
+        .ant-btn {
+            height: 34px;
+            padding-inline: 16px;
+            font-size: var(--t-body-size);
+            box-shadow: 0 4px 12px rgba(176, 137, 104, 0.35), 0 1px 2px rgba(0, 0, 0, 0.08);
+        }
+    }
+
+    .grant-view-radio{
+        position: absolute; /* Set absolute positioning */
+        top: 11px; /* Adjust the top and right values as needed */
+        right: 5px;
+        z-index: 10; /* Make sure it sits above the Panel header */
+        width: 200;
+
+        .radio-button-grant-topic{
+            border-radius: 8px 0 0 0px  /* Rounded top-left corner for the first button */
+        }
+        .radio-button-grant-field{
+            border-radius: 0 8px 0px 0;  /* Rounded top-right corner for the second button */
+        }
+    }
+
+    .grant-topic-subview {
+        .grant-topic-silder {
+            .silder-div {
+                margin: 0 10px;
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
+                height: 30px;
+
+                .grant-topic-silder-label {
+                }
+
+                .silder-slider {
+                    width: 60px;
+                    margin-left: 10px;
+                }
+            }
+        }
+    }
+
+    .search-part{
+        margin-bottom: 16px;
+    }
+}
+// The floating Apply button is positioned against the layout container, so the
+// folded panel's overflow doesn't clip it: hide it explicitly while folded.
+.grant-view-layout-container:has(.panel.is-folded) .grant-view-confirm {
+    display: none;
+}

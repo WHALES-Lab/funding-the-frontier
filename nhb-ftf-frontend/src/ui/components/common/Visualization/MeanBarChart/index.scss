@@ -1,0 +1,13 @@
+@import "../../../../common/variables";
+
+.axis-hidden {
+  opacity: 0;
+}
+
+// Left-align with the checkbox above it (the app root centres text by default)
+.mean-barchart-chart-component {
+  text-align: left;
+  line-height: 0;
+
+  svg { display: block; }
+}

@@ -1,0 +1,43 @@
+@import "../../../common/variables";
+
+.subtitle-main-div {
+  min-height: var(--subtitle-h);
+  background: var(--subtitle-bg);
+
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: stretch;
+  min-width: 0;
+
+  margin-top: 0; // Spacing is set by the shared section rhythm (_antd-modern.scss)
+
+  .anchor {
+    flex: 0 0 auto;
+    width: var(--subtitle-anchor-w);
+    border-radius: var(--subtitle-anchor-radius);
+    background-color: $base-color;
+  }
+  .text {
+    min-width: 0;
+    margin: 0 0 0 var(--space-2);
+    @include text(section-title);
+    line-height: var(--lh-tight);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    display: flex;
+    align-items: center;
+  }
+  // Same size as the ? icons next to the Impact Type View options (level-3 title size)
+  .subtitle-help {
+    flex: 0 0 auto;
+    align-self: center;
+    margin-left: var(--space-1);
+    font-size: var(--t-item-title-size);
+    color: var(--t-section-title-color);
+    cursor: help;
+  }
+}

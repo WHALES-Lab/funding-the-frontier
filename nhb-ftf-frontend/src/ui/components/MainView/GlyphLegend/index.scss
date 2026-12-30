@@ -1,0 +1,40 @@
+// Same look and motion as .interaction-notation-div in the other corner (MainView/index.scss):
+// fixed at the bottom, so the title moves up while the content opens below it
+.glyph-legend {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  outline: none;
+  color: #666;
+  font-size: var(--t-mainview-notation-size);
+  cursor: pointer;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none; // Only the title opens it, not the empty space beside the title
+
+  .glyph-legend-title {
+    font-weight: 600;
+    line-height: 2;
+    pointer-events: auto;
+  }
+
+  .glyph-legend-panel {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 1s ease-out, opacity 1s ease-out;
+    background: white;
+    border-radius: 12px;
+  }
+  &:hover .glyph-legend-panel,
+  &:focus-visible .glyph-legend-panel {
+    max-height: 220px; // Adjust based on content height
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  img { display: block; max-width: 100%; height: auto; padding: 8px; }
+}

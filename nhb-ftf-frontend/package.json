@@ -1,0 +1,132 @@
+{
+  "name": "funding-the-frontier-frontend",
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "dependencies": {
+    "@ant-design/icons": "^5.2.6",
+    "@reduxjs/toolkit": "1.9.3",
+    "@types/d3-scale": "^4.0.3",
+    "@types/jest": "^27.5.2",
+    "@types/node": "^16.18.3",
+    "@types/react": "18.2.48",
+    "@types/react-dom": "^18.2.18",
+    "@types/react-redux": "^7.1.24",
+    "@types/react-router-dom": "^5.3.3",
+    "@types/sass": "^1.43.1",
+    "antd": "^5.13.1",
+    "axios": "^1.2.2",
+    "d3": "7.8.5",
+    "d3-cloud": "^1.2.7",
+    "d3-scale": "^4.0.2",
+    "d3-scale-chromatic": "^3.0.0",
+    "lodash": "^4.17.21",
+    "numeral": "^2.0.6",
+    "planck-js": "^0.3.31",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "react-redux": "^8.0.5",
+    "react-router-dom": "^6.27.0",
+    "react-scripts": "5.0.1",
+    "redux": "^4.2.0",
+    "redux-thunk": "^2.4.2",
+    "seedrandom": "^3.0.5",
+    "typescript": "4.8.4",
+    "web-vitals": "^2.1.4"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject",
+    "lint": "eslint --ext .ts,.tsx src",
+    "lint:fix": "eslint --ext .ts,.tsx --fix --fix-type layout src"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ],
+    "rules": {
+      "quotes": [
+        "warn",
+        "single",
+        {
+          "avoidEscape": true
+        }
+      ],
+      "jsx-quotes": [
+        "warn",
+        "prefer-double"
+      ],
+      "semi": [
+        "warn",
+        "always"
+      ],
+      "comma-dangle": [
+        "warn",
+        "only-multiline"
+      ],
+      "no-multiple-empty-lines": [
+        "warn",
+        {
+          "max": 1,
+          "maxEOF": 0
+        }
+      ],
+      "eol-last": [
+        "warn",
+        "always"
+      ],
+      "no-trailing-spaces": "warn",
+      "object-curly-spacing": [
+        "warn",
+        "always"
+      ],
+      "keyword-spacing": "warn",
+      "space-before-blocks": "warn",
+      "arrow-spacing": "warn",
+      "comma-spacing": "warn",
+      "react/jsx-indent": [
+        "warn",
+        2
+      ],
+      "react/jsx-indent-props": [
+        "warn",
+        2
+      ]
+    },
+    "overrides": [
+      {
+        "files": [
+          "*.d.ts"
+        ],
+        "rules": {
+          "@typescript-eslint/no-unused-vars": "off"
+        }
+      }
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "@types/d3": "^7.4.0",
+    "@types/d3-cloud": "^1.2.9",
+    "@types/lodash": "^4.14.189",
+    "@types/seedrandom": "^3.0.8",
+    "sass": "^1.56.1"
+  },
+  "overrides": {
+    "@types/d3-dispatch": "3.0.6"
+  }
+}

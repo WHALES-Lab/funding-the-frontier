@@ -1,0 +1,229 @@
+@import "../../../../common/variables";
+
+.PICardDiv{
+    width: calc(100% - 8px);
+    max-width: 520px;
+    height: 100%;
+    box-sizing: border-box;
+    container-type: inline-size;   // Children adapt to the card's own width
+
+    margin: var(--space-4) 4px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+
+
+
+    &:hover {
+      cursor: pointer;
+      transition: all 0.5s;
+      box-shadow: 0 2px 8px 0 rgba(206, 206, 206, 0.642);
+    }
+
+    transition: 0.3s;
+    border-radius: var(--card-radius);
+    overflow: hidden;              // Clip the grey detail strip to the rounded corners
+    outline: 1px solid #dad7cd;
+
+    .card-avatar-and-text-info{
+      width: 100%;
+      height: 100%;
+
+      padding: var(--space-4) var(--space-2) var(--space-2) var(--space-2);
+      box-sizing: border-box;
+
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: center;
+
+      // Stack avatar above text when the card is narrow
+      @container (max-width: 300px) {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .cardAvatar {
+        padding: 8px;
+          .cardJob {
+              font-family: var(--app-font);
+              font-size: var(--t-caption-size);
+              color: rgba(0,0,0,0.6);
+              letter-spacing: 0;
+              text-align: center;
+              line-height: 22px;
+              margin-bottom: 6px;
+              margin-top: 10px;
+              max-width: 125px;
+              overflow: hidden;
+           }
+
+          .cardGender {
+              font-family: var(--app-font);
+              font-size: var(--t-caption-size);
+              color: rgba(0,0,0,0.6);
+              letter-spacing: 0;
+              text-align: center;
+              margin: 12px;
+              line-height: 1.6;
+          }
+
+          .cardEthnicity{
+              font-family: var(--app-font);
+              font-size: var(--t-caption-size);
+              color: rgba(0,0,0,0.6);
+              letter-spacing: 0;
+              text-align: center;
+              line-height: 22px;
+              margin-bottom: 6px;
+              margin-top: 0px;
+              max-width: 90px;
+              overflow: hidden;
+          }
+      }
+
+      .cardText {
+          width: 100%;
+          padding: 0 8px;
+          text-align: left;
+          overflow: hidden;
+
+          .cardName1 {
+              font-family: var(--app-font);
+              @include text(card-title);
+              line-height: var(--lh-tight);
+              overflow-wrap: anywhere;
+              letter-spacing: 0;
+              text-align: left;
+              margin-bottom: 8px; // 8pt grid: name -> university
+          }
+          .cardName2 {
+                  font-family: var(--app-font);
+                  @include text(body);
+                  color: rgba(0,0,0,0.85);
+                  letter-spacing: 0;
+                  text-align: left;
+                  margin-bottom: 6px;
+              }
+
+           .cardOrganizationName{
+              font-family: var(--app-font);
+              @include text(body);
+              color: rgba(0,0,0,0.6);
+              letter-spacing: 0;
+              text-align: left;
+              line-height: 1.4;
+              margin-bottom: 12px;
+           }
+
+           .metric{
+            font-family: var(--app-font);
+            @include text(body);
+            color: #5f7387;   // 4.9:1 on white (was #98ACC0, 2.3:1)
+            line-height: 1.7;
+            }
+
+      }
+    }
+
+    .card-detail-info{
+      width: 100%;
+      height: 48px;
+
+      .cardDetail{
+        width: 100%;
+        height: 100%;
+        padding: 8px;
+        background: #EEEAE7;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+
+        .cardDetailText {
+            margin: 0 8px;
+            font-family: var(--app-font);
+            @include text(body);
+            color: rgba(0,0,0,0.6);
+            line-height: 22px;
+            display: flex;
+            align-items:center;
+
+            a {
+                color: rgba(0, 0, 0, 0.597);
+            }
+
+            transition: all 0.5s ease-in-out;
+
+            &:hover {
+              color: rgba(0,0,0,0.85);
+              font-weight: bold;
+              cursor: pointer;
+            }
+        }
+
+        .cardDetailIconList{
+          margin: 0 8px;
+          padding: 0 8%;
+          display: flex;
+          flex-direction: row;
+          justify-content: center;
+          align-items: center;
+          flex: 1;
+
+            .cardDetailIcon1{
+              margin: 0 10%;
+              background-repeat: no-repeat;
+              background-size: contain;
+              display: inline-block;
+            }
+
+            .cardDetailIcon2{
+              margin: 0 10%;
+              background-repeat: no-repeat;
+              background-size: contain;
+              display: inline-block;
+            }
+
+            .cardDetailIcon3{
+              margin: 0 10%;
+              background-repeat: no-repeat;
+              background-size: contain;
+              display: inline-block;
+            }
+
+        }
+
+      }
+    }
+}
+// Prediction PI list: Funded / Not yet funded tag above the name, left-aligned with it
+.cardName1.with-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px; // 8pt grid: tag -> name
+}
+.cardFundedTag {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 8px;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: var(--t-caption-size);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+// Prediction PI list: left arrow after the name of a "not yet funded" PI
+.cardNotFundedArrow {
+  margin-left: 8px;
+  font-size: 0.8em;
+  vertical-align: middle;
+}

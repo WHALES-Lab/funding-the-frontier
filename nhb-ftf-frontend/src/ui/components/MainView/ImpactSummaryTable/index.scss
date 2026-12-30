@@ -1,0 +1,75 @@
+@import "../../../common/variables";
+
+.impact-summary-table-div {
+    margin: var(--panel-pad-top) var(--panel-pad-x);
+    padding: 12px;
+    box-sizing: border-box;
+    width: calc(100% - 2 * var(--panel-pad-x));   // Full width minus the view gutter on each side
+    background-color: #F5F5F5;
+    border-radius: var(--card-radius);
+    overflow: hidden;               // Keep the inner scrollbar inside the rounded box
+
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+
+    .title-div {
+        line-height: 2;
+        padding: 0 0 4px 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+
+        @include text(card-title);
+    }
+    .content-div-adjusted {
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 8px;
+
+        // Custom scrollbar styles
+        &::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 3px;
+        }
+
+        &::-webkit-scrollbar-thumb:hover {
+            background: #a1a1a1;
+        }
+    }
+    .content-div {
+        width: 100%;
+        overflow-x: auto;
+
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: flex-start;
+
+        .first-row, .second-row, .third-row {
+          overflow-x: auto;
+          display: flex;
+          flex-direction: row;
+          flex-wrap: nowrap;
+
+        }
+    }
+}

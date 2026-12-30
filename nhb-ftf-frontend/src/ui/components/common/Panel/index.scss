@@ -1,0 +1,305 @@
+@import "../../../common/variables";
+
+.panel {
+  transition: height 0.3s ease-in-out;
+  overflow: hidden;
+  margin: 4px;
+
+  background-color: white;
+  border-top-left-radius: 2px;
+  border-top-right-radius: 2px;
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  .panel-header {
+    flex: 0 0 auto;
+    height: var(--panel-header-h);
+    padding: 0 var(--panel-header-pad-r) 0 var(--panel-icon-inset);
+    gap: var(--space-2);
+    min-width: 0;
+
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+
+    background-color: var(--panel-header-bg);
+
+    // Icon + title: takes the remaining space and truncates, never wraps
+    .left-align {
+      flex: 1 1 auto;
+      min-width: 0;
+
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      align-items: center;
+      gap: var(--space-2);
+
+      // Icon in a soft tile. Corner radius follows the nested-radius rule
+      // (inner = outer - inset), floored at 6px, see --panel-icon-chip-radius.
+      .panel-icon {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--panel-icon-chip-size);
+        height: var(--panel-icon-chip-size);
+        border-radius: var(--panel-icon-chip-radius);
+        background: var(--panel-icon-chip-bg);
+        font-size: var(--panel-icon-glyph-size);
+        line-height: 1;
+        color: var(--panel-icon-color);
+
+        img {
+          height: var(--panel-icon-glyph-size) !important;
+          width: auto;
+          margin-right: 0 !important;
+        }
+      }
+
+      .panel-title {
+        min-width: 0;
+        margin: 0;
+        @include text(view-title);
+        line-height: var(--lh-tight);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    // Controls: never shrink below their content; Panel switches to the
+    // compact ⚙ popover when they no longer fit next to the title.
+    .right-align {
+      flex: 0 0 auto;
+
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: var(--space-2);
+
+      .dropdown-menu {
+        display: flex;
+        align-items: center;
+      }
+    }
+
+    .panel-icon-button {
+      flex: 0 0 auto;
+      min-width: var(--hit-target);
+      min-height: var(--hit-target);
+      padding: 0 4px;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--panel-icon-color);
+      font-size: var(--fs-md);
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      &:hover { background-color: rgba(127, 85, 57, 0.12); }
+      &:focus-visible { outline: 2px solid $button-color; outline-offset: 1px; }
+    }
+
+    .right-align-mainview {
+      width: 1110px;
+
+      .slider-group {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: center;
+
+        .slider-unit {
+          display: flex;
+          flex-direction: row;
+          flex-wrap: nowrap;
+          align-items: center;
+          margin: 0 5px;
+
+          .slider-name {
+            @include text(control-label);
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+          }
+          .slider-body {
+            width: 150px;
+
+            .ant-select {
+              width: 150px;
+              padding: 0 10px;
+
+              .ant-select-selector {
+                border-radius: 5px;
+                height: 26px;
+                margin: 4px 0;
+                font-size: var(--t-body-size);
+
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+              }
+              .ant-select-arrow {
+                margin-right: 10px;
+              }
+            }
+            .ant-slider {
+              .ant-slider-track {
+                background-color: $button-color;
+              }
+              .ant-slider-handle {
+                border: 2px solid $button-color;
+              }
+            }
+            .ant-switch-checked {
+              background-color: $button-color;
+            }
+          }
+          .legend-income-quantile-unit {
+            width: 30px;
+            height: 20px;
+            border-radius: 5px;
+            border: 1.5px solid rgba(255, 255, 255, 0.486);
+            margin: 0 2px;
+
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            align-items: center;
+            justify-content: center;
+          }
+          .legend-pvalue-unit {
+            width: 20px;
+            height: 20px;
+            border-radius: 5px;
+            border: 1.5px solid rgba(255, 255, 255, 0.486);
+          }
+        }
+      }
+
+    }
+  }
+
+  .panel-body {
+    flex: 0 0 auto;
+    min-width: 0;
+    transition: height 0.3s ease-in-out;
+    overflow: auto;
+  }
+}
+
+
+// Shared control styles (inline header + compact popover)
+.panel .panel-header,
+.panel-controls-popover {
+  .panel-select {
+    min-width: 112px;
+    max-width: 160px;
+    font-size: var(--t-control-text-size);
+
+    .ant-select-selector { font-size: var(--t-control-text-size); }
+  }
+
+  // Topic level button: same look as the small Selects (e.g. "Historical Facts")
+  .topic-level-picker-button.ant-btn {
+    height: 24px;
+    padding: 0 11px;
+    font-size: var(--t-control-text-size);
+    font-weight: 400;
+    color: var(--ui-label);
+    background-color: var(--ui-fill);
+    border-color: transparent;
+    border-radius: var(--ui-radius);
+    box-shadow: none;
+
+    .anticon { font-size: 12px; color: var(--ui-label-3); }
+
+    &:not(:disabled):hover {
+      color: var(--ui-label);
+      background-color: var(--ui-fill-hover);
+      border-color: transparent;
+    }
+    &.ant-dropdown-open {
+      background-color: var(--ui-bg-card);
+      border-color: var(--ui-accent);
+      box-shadow: 0 0 0 3px var(--ui-accent-ring);
+    }
+  }
+
+  .slider-div {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--space-2);
+
+    .slider-label {
+      font-size: var(--fs-sm);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .panel-slider {
+      width: 36px;
+      margin: 0 4px;
+    }
+    .slider-value {
+      min-width: 2ch;
+      font-size: var(--fs-sm);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+    }
+  }
+}
+
+// Room for both sliders in the header on a laptop screen: the value is only shown while dragging
+@media (max-width: 1600px) {
+  .panel .panel-header .slider-div {
+    .slider-value { display: none; }
+  }
+}
+
+.panel-controls-popover {
+  .panel-controls-popover-body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+    min-width: 200px;
+
+    .dropdown-menu {
+      display: flex;
+      align-items: center;
+    }
+    .panel-select { width: 100%; max-width: none; }
+    .panel-slider { width: 140px; }
+  }
+}
+
+// Impact Landscape View: topic level menu -> keep the level labels aligned whether or not they have the check icon
+.topic-level-check-placeholder {
+  display: inline-block;
+  width: 14px;
+}
+
+// Topic level menu: same text size as the Select dropdowns
+.topic-level-menu .ant-dropdown-menu,
+.topic-level-menu .ant-dropdown-menu-submenu .ant-dropdown-menu,
+.ant-dropdown-menu-submenu-popup.topic-level-menu .ant-dropdown-menu {
+  .ant-dropdown-menu-item,
+  .ant-dropdown-menu-submenu-title {
+    font-size: var(--t-control-text-size);
+  }
+}

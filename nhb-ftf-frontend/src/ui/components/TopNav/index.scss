@@ -1,0 +1,135 @@
+@import "../../common/variables";
+
+// The nav bar.
+// Its height is --header-h (common/_variables.scss), which the dashboard layout subtracts.
+
+.ftf-nav {
+  --line: #ece3db;
+
+  position: sticky; top: 0; z-index: 20;
+  flex: 0 0 auto;
+  height: var(--header-h);
+  box-sizing: border-box;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 28px;
+  background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--app-font);
+  line-height: 1.7;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+
+  .nav-right { display: flex; align-items: center; gap: 10px; flex: none; }
+}
+
+// Logo. Keep it at least 24px tall.
+.ftf-wordmark {
+  display: inline-flex; align-items: center; flex: none; text-decoration: none;
+  img { display: block; height: 28px; width: auto; }
+}
+
+@media (max-width: 860px) {
+  .ftf-nav {
+    padding: 0 16px;
+  }
+  .ftf-wordmark img { height: 24px; }
+}
+
+// The right edge (help button) lines up with the right column of views,
+// which the layout insets by --gap (App.scss .view-layout). After the media query so it wins there too.
+.ftf-nav {
+  padding-right: var(--gap);
+}
+
+// Help button: a pill with an icon at its right end
+.help-menu-trigger {
+  cursor: pointer;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  box-sizing: border-box;
+  padding: 4px 4px 4px 16px;
+  border-radius: 999px;
+  background-color: #f3eae3;  // Brand light
+  color: #5c4433;
+  transition: background-color 0.2s;
+
+  &:hover,
+  &.ant-dropdown-open {
+    background-color: #ebdccf;
+  }
+
+  .help-menu-label {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .help-menu-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    color: white;
+    background-color: #7f5539; // Dark brown, same as the old top-bar button block
+    transition: background-color 0.2s;
+  }
+
+  &:hover .help-menu-icon,
+  &.ant-dropdown-open .help-menu-icon {
+    background-color: #6a4630;
+  }
+}
+
+// Narrow screens: just the icon
+@media (max-width: 860px) {
+  .help-menu-trigger {
+    padding: 4px;
+    .help-menu-label { display: none; }
+  }
+}
+
+// Dropdown under the help button (rendered in a portal, outside .App)
+.help-menu-dropdown {
+  .help-menu-panel {
+    width: 200px;
+    max-width: calc(100vw - 24px);
+    padding: 8px;
+    background-color: #fcfcfc;
+    border: 1px solid #ececec;
+    border-radius: 20px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.04);
+  }
+
+  // The menu sits inside the panel, so drop its own card styling
+  .ant-dropdown-menu {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .ant-dropdown-menu-item {
+    padding: 11px 14px !important;
+    margin: 2px 0 !important;
+    border-radius: 12px !important;
+    font-size: 15px;
+    font-weight: 500;
+    color: #262626 !important;
+    transition: background-color 0.15s;
+
+    .ant-dropdown-menu-item-icon {
+      font-size: 18px;
+      margin-inline-end: 16px;
+      color: #262626;
+    }
+
+    &:hover {
+      background-color: #f0f0f0 !important;
+    }
+  }
+}

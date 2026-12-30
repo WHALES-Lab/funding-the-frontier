@@ -1,0 +1,16 @@
+.button-div {
+  .data-text {
+    cursor: pointer;
+  }
+}
+// Tip shown only on tablet-portrait / phone widths
+.small-screen-tip {
+  display: none;
+  margin: 0 var(--space-2) var(--space-2);
+  text-align: left;
+  font-size: var(--fs-sm);
+
+  @media (max-width: 1023px) {
+    display: flex;
+  }
+}

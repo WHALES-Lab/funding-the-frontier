@@ -1,0 +1,584 @@
+@import "./common/variables";
+@import "./common/antd-modern";
+@import "./common/theme";
+
+// Blinking animation keyframes
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+
+.layout {
+  width: 100%;
+  height: var(--vh-full);
+  display: flex;
+  flex-direction: column;
+
+  .body {
+    padding-top: 0;
+    background: var(--app-bg);
+    // Desktop fits in one screen; narrower tiers reflow and scroll here.
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+
+    .sider {
+      width: $system-sider;
+      background-color: #f0f2f5;
+    }
+
+    .content {
+
+      // Responsive dashboard grid. Column widths come from the layout tokens in
+      // common/_variables.scss; every Panel fills 100% of its grid cell.
+      //   >= 1280px      : [left | main | right]             (one screen, no page scroll)
+      //   1024 – 1279px  : [left | main] / [right views side by side]  (page scrolls)
+      //   <  1024px      : single column, main view right after Query View
+      .view-layout {
+        padding: var(--gap);
+        display: grid;
+        grid-template-columns: var(--col-left) minmax(0, 1fr) var(--col-right);
+        grid-template-areas: "left main right";
+        gap: var(--gap);
+        align-items: start;
+
+        // Wrapper divs between a grid/flex slot and its Panel must pass the
+        // height through, so that Panels sized "100%" fill their slot.
+        .tour-host,
+        .main-view {
+          min-width: 0;
+          min-height: 0;
+          > div:not(.panel) { height: 100%; }
+        }
+
+        .side-two-views,
+        .side-two-views-right {
+          min-width: 0;
+          height: var(--content-h);
+          display: flex;
+          flex-direction: column;
+          gap: var(--gap);
+          overflow-y: auto;
+          overflow-x: hidden;
+        }
+        .side-two-views       { grid-area: left; }
+        .side-two-views-right { grid-area: right; }
+
+        .area-query,
+        .area-grant { flex: 0 0 auto; }
+        .area-pi { flex: 1 1 auto; min-height: 240px; }        // Fills the rest
+        .area-pi:has(.panel.is-folded) { flex: 0 0 auto; min-height: 0; }
+        .area-impact-type,
+        .area-impact-entity { flex: 1 1 0; min-height: 260px; } // Equal halves
+        // A folded panel shrinks its host to the header so the sibling view grows
+        .area-impact-type:has(.panel.is-folded),
+        .area-impact-entity:has(.panel.is-folded) { flex: 0 0 auto; min-height: 0; }
+
+        .main-view {
+          grid-area: main;
+          height: var(--content-h);
+        }
+
+        // Right column: docked <-> floating drawer
+        // Drawer chrome is only used on the 3-column desktop layout; on narrower
+        // tiers the right views reflow into the page and the controls are hidden.
+        .side-two-views-right { position: relative; }
+        .right-views-float-button,
+        .right-drawer-handle,
+        .right-drawer-header { display: none; }
+
+        @media (min-width: $breakpoint-lg) {
+          // Docked: a round knob on the right column's edge, level with the gap between its
+          // two views, joined to the window edge by a short bar (a handle to pull the views
+          // out as a drawer). Fixed, so the column's overflow doesn't clip it; Dashboard.tsx
+          // sets `top` from the views' position. A ring in the canvas colour keeps it apart
+          // from the panel corners.
+          .right-views-float-button {
+            --knob: 26px;
+            display: block;
+            position: fixed;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            width: calc(var(--knob) / 2 + var(--gap));
+            height: var(--knob);
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            z-index: 5;
+
+            .float-handle-bar {
+              position: absolute;
+              top: 50%;
+              left: calc(var(--knob) / 2);
+              right: 0;
+              height: 10px;
+              transform: translateY(-50%);
+              background: $brown-4;
+              opacity: 0.85;
+              transition: background-color 0.2s, opacity 0.2s;
+            }
+            .float-handle-knob {
+              position: absolute;
+              top: 0;
+              left: calc(var(--knob) / -2);
+              width: var(--knob);
+              height: var(--knob);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              border-radius: 50%;
+              background: $brown-4;
+              color: #fff;
+              font-size: 12px;
+              box-shadow: 0 0 0 3px var(--app-bg), 0 2px 6px rgba(0, 0, 0, 0.12);
+              transition: background-color 0.2s, transform 0.2s;
+            }
+            &:hover,
+            &:focus-visible {
+              .float-handle-bar { opacity: 1; background: $brown-5; }
+              .float-handle-knob { background: $brown-5; transform: scale(1.08); }
+            }
+            &:focus-visible { outline: none; }
+            &:focus-visible .float-handle-knob { outline: 2px solid $brown-5; outline-offset: 3px; }
+          }
+
+          // Hovering / focusing the float tab previews its target: both views get
+          // a translucent tinted frame (drawn inside each host, so the column's
+          // overflow can't clip it)
+          .area-impact-type,
+          .area-impact-entity {
+            position: relative;
+            &::after {
+              content: '';
+              position: absolute;
+              inset: 0;
+              border-radius: var(--panel-radius);
+              background: rgba(127, 85, 57, 0.08);
+              box-shadow: inset 0 0 0 2px rgba(127, 85, 57, 0.45);
+              pointer-events: none;
+              opacity: 0;
+              transition: opacity 0.2s ease;
+              z-index: 20; // Above the Apply button / panel controls
+            }
+          }
+          &:not(.right-as-drawer) .side-two-views-right:has(.right-views-float-button:hover, .right-views-float-button:focus-visible) {
+            .area-impact-type::after,
+            .area-impact-entity::after { opacity: 1; }
+          }
+
+          // Floating: the column leaves the grid, the main view takes its width
+          &.right-as-drawer {
+            grid-template-columns: var(--col-left) minmax(0, 1fr);
+            grid-template-areas: "left main";
+
+            .side-two-views-right {
+              // Adapted from antd .ant-drawer-content-wrapper / .ant-drawer-right
+              position: fixed;
+              top: var(--header-h);
+              right: 0;
+              z-index: 1000;
+              width: calc(var(--col-right) + 2 * var(--gap));
+              height: calc(var(--vh-full) - var(--header-h));
+              padding: 0 var(--gap) var(--gap);
+              overflow: visible; // Let the edge handle stick out
+              background: var(--drawer-bg);
+              box-shadow:
+                -6px 0 16px 0 rgba(0, 0, 0, 0.08),
+                -3px 0 6px -4px rgba(0, 0, 0, 0.12),
+                -9px 0 28px 8px rgba(0, 0, 0, 0.05);
+              transform: translateX(100%);
+              transition:
+                transform 0.3s cubic-bezier(0.23, 1, 0.32, 1),
+                box-shadow 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+
+              &:not(.is-open) { box-shadow: none; }
+              &.is-open { transform: translateX(0); }
+
+              .area-impact-type,
+              .area-impact-entity { min-height: 200px; }
+              .area-impact-type:has(.panel.is-folded),
+              .area-impact-entity:has(.panel.is-folded) { min-height: 0; }
+            }
+
+            // antd .ant-drawer-header: title left, extra actions right
+            .right-drawer-header {
+              flex: 0 0 auto;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              height: 44px;
+              margin: 0 calc(-1 * var(--gap));
+              padding: 0 var(--space-2) 0 var(--space-4);
+              border-bottom: 1px solid rgba(5, 5, 5, 0.06);
+              background: #fff;
+
+              .right-drawer-title {
+                font-size: var(--fs-md, 15px);
+                font-weight: 600;
+                color: rgba(0, 0, 0, 0.88);
+              }
+              .right-drawer-extra { display: flex; gap: 2px; }
+              .right-drawer-icon-button {
+                width: 28px;
+                height: 28px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+                border: 0;
+                border-radius: 4px;
+                background: transparent;
+                color: rgba(0, 0, 0, 0.45);
+                cursor: pointer;
+                transition: color 0.2s, background-color 0.2s;
+                &:hover { color: rgba(0, 0, 0, 0.88); background: rgba(0, 0, 0, 0.06); }
+                &:focus-visible { outline: 2px solid $brown-5; outline-offset: 1px; }
+              }
+            }
+
+            // Edge tab attached to the drawer's left side; stays visible when closed
+            .right-drawer-handle {
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              gap: 6px;
+              position: absolute;
+              top: 50%;
+              left: -28px;
+              transform: translateY(-50%);
+              width: 28px;
+              padding: 10px 0;
+              border: 0;
+              border-radius: 6px 0 0 6px;
+              background: $brown-5;
+              color: #fff;
+              font-size: 12px;
+              cursor: pointer;
+              box-shadow: -3px 0 8px rgba(0, 0, 0, 0.12);
+              transition: background-color 0.2s;
+              &:hover { background: $brown-6; }
+              &:focus-visible { outline: 2px solid $brown-6; outline-offset: 2px; }
+
+              .right-drawer-handle-label {
+                writing-mode: vertical-rl;
+                font-size: var(--fs-sm);
+                letter-spacing: 0.5px;
+              }
+            }
+          }
+        }
+
+        @media (min-width: $breakpoint-md) and (max-width: $breakpoint-lg - 1px) {
+          grid-template-columns: var(--col-left) minmax(0, 1fr);
+          grid-template-areas:
+            "left  main"
+            "right right";
+
+          .side-two-views-right {
+            height: auto;
+            overflow: visible;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .area-impact-type,
+          .area-impact-entity { height: clamp(320px, 50vh, 480px); min-height: 0; }
+        }
+
+        @media (max-width: $breakpoint-md - 1px) {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-areas: none;
+          padding-bottom: var(--space-6);
+
+          // Flatten the two side columns so every view becomes a grid row
+          .side-two-views,
+          .side-two-views-right {
+            display: contents;
+          }
+          .main-view { height: auto; }
+          .area-pi,
+          .area-impact-type,
+          .area-impact-entity { min-height: 0; }
+
+          // Mobile / tablet-portrait reading order (follows the analysis flow):
+          // Query → Grant → PI → Impact Type → Impact Landscape → Impact Entity
+          .area-query         { order: 1; }
+          .area-grant         { order: 2; }
+          .area-pi            { order: 3; }
+          .area-impact-type   { order: 4; }
+          .main-view          { order: 5; grid-area: auto; }
+          .area-impact-entity { order: 6; }
+        }
+      }
+    }
+
+    .ant-spin {
+      color: $button-color;
+
+      .ant-spin-dot-item {
+        background-color: $button-color;
+      }
+    }
+
+    // Ensure Spin component doesn't interfere with flex layout
+    .ant-spin-nested-loading,
+    .ant-spin-container {
+      height: calc(100% - 4px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      // Disable vertical scrolling
+      overflow-y: hidden;
+    }
+
+    // Center the loading spinner vertically and horizontally
+    .ant-spin-nested-loading {
+      position: relative;
+
+      .ant-spin {
+        position: absolute !important;
+        top: 0;
+        left: 0;
+        width: 100% !important;
+        height: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        max-height: none !important;
+
+        // Increase gap between spinner icon and text
+        .ant-spin-dot {
+          margin-bottom: 12px !important;
+        }
+
+        .ant-spin-text {
+          margin-top: 12px !important;
+          animation: blink 3s ease-in-out infinite !important;
+        }
+      }
+    }
+  }
+}
+
+// Default settings
+
+body {
+  background: var(--app-shell-bg);
+  background-attachment: fixed;
+}
+
+
+.App {
+  text-align: center;
+  background: var(--app-shell-bg);
+  width: 100%;
+  height: var(--vh-full);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* AntD Tour: Custom step indicator color */
+.ant-tour {
+  width: 19vw !important;
+  max-height: 80vh !important;
+
+  /* Responsive design - adjust width on small screens */
+  @media (max-width: 1200px) {
+    width: 25vw !important;
+  }
+
+  @media (max-width: 768px) {
+    width: 90vw !important;
+    max-height: 70vh !important;
+  }
+
+  .ant-tour-inner {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 80vh !important;
+    overflow-y: auto !important;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ant-tour-indicators {
+    display: flex;
+    gap: 6px;
+
+    .ant-tour-indicator {
+      background-color: rgba(0, 0, 0, 0.15);
+    }
+
+    .ant-tour-indicator-active {
+      background-color: #71533e !important;
+    }
+  }
+
+  /* Tour media content style - ensure media fills the whole description area */
+  .ant-tour-description {
+    max-height: 50vh !important;
+    overflow-y: auto !important;
+
+    .tour-media {
+      width: 100%;
+      margin-top: 8px;
+      margin-bottom: 8px;
+
+      img, video {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 6px;
+        max-width: 100%;
+        object-fit: contain;
+        max-height: 30vh;
+      }
+    }
+  }
+
+  .ant-tour-footer {
+    flex-shrink: 0;
+    position: sticky;
+    bottom: 0;
+    background: white;
+    border-top: 1px solid #f0f0f0;
+    z-index: 10;
+
+    .ant-btn {
+      border-color: rgba(0,0,0,0.15);
+      color: rgba(0,0,0,0.88);
+    }
+    .ant-btn:hover {
+      border-color: #71533e !important;
+      color: #71533e !important;
+    }
+    .ant-btn:focus, .ant-btn:focus-visible {
+      border-color: rgba(0,0,0,0.15);
+      color: rgba(0,0,0,0.88);
+      box-shadow: none;
+    }
+  }
+
+  /* Set popup font size using viewport width units */
+  .ant-tour-title {
+    font-size: clamp(14px, 1.0vw, 30px) !important; /* Title font size, max 30px */
+    line-height: 1.5 !important;
+    font-weight: 600 !important;
+  }
+  .ant-tour-description {
+    font-size: clamp(10px, 0.8vw, 25px) !important; /* Description font size, max 25px */
+    line-height: 1.7 !important;
+  }
+  .ant-tour-footer .ant-btn {
+    font-size: clamp(10px, 0.8vw, 25px) !important; /* Button font size, max 25px */
+  }
+}
+
+/* Keep hover effect of inline buttons in Tour popup consistent with other buttons */
+.tour-inline-btn.ant-btn {
+  border-color: rgba(0,0,0,0.15);
+  color: rgba(0,0,0,0.88);
+}
+.tour-inline-btn.ant-btn:hover {
+  border-color: #71533e !important;
+  color: #71533e !important;
+}
+
+/* Global Tour media style - ensure media displays correctly */
+.tour-media {
+  width: 100%;
+  margin-top: 8px;
+  margin-bottom: 8px;
+
+  img, video {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+    max-width: 100%;
+    object-fit: contain;
+  }
+}
+
+/* HELP modal button style - change black buttons to #71533e */
+.ant-modal-footer {
+  .ant-btn {
+    border-color: rgba(0,0,0,0.15);
+    color: rgba(0,0,0,0.88);
+
+    &:hover {
+      border-color: #71533e !important;
+      color: #71533e !important;
+    }
+
+    &:focus, &:focus-visible {
+      border-color: rgba(0,0,0,0.15);
+      color: rgba(0,0,0,0.88);
+      box-shadow: none;
+    }
+  }
+
+  /* Primary button (OK button) style. Danger and disabled buttons keep antd's red / grey. */
+  .ant-btn-primary:not(.ant-btn-dangerous):not(:disabled) {
+    background-color: #8a6b4e !important;
+    border-color: #8a6b4e !important;
+    color: white !important;
+
+    &:hover {
+      background-color: #b08968 !important;
+      border-color: #b08968 !important;
+      color: white !important;
+    }
+
+    &:focus, &:focus-visible {
+      background-color: #8a6b4e !important;
+      border-color: #8a6b4e !important;
+      color: white !important;
+      box-shadow: none;
+    }
+  }
+}

@@ -1,0 +1,116 @@
+$breakpoint-md: 1024px;   // Tablets (landscape) / small laptops
+$breakpoint-lg: 1280px;   // Laptops — minimum width for the 3-column dashboard
+
+// Media-query helpers
+@mixin bp-down($bp) { @media (max-width: #{$bp - 1px}) { @content; } }
+@mixin bp-up($bp)   { @media (min-width: #{$bp}) { @content; } }
+
+:root {
+  // Type scale
+  --fs-2xs:  clamp(9px,  8.67px + 0.091vw, 11px);   // Dense chart labels (floor)
+  --fs-xs:   clamp(10px, 9.67px + 0.091vw, 12px);   // Axis ticks, captions
+  --fs-sm:   clamp(11px, 10.59px + 0.114vw, 13.5px);// Secondary text, table headers
+  --fs-base: clamp(12px, 11.51px + 0.136vw, 15px);  // Body text
+  --fs-md:   clamp(13px, 12.43px + 0.159vw, 16.5px);// Sub-titles
+  --fs-lg:   clamp(14px, 13.35px + 0.182vw, 18px);  // Panel titles
+  --fs-xl:   clamp(16px, 14.69px + 0.364vw, 24px);  // App name in header
+  --fs-2xl:  clamp(20px, 18.36px + 0.455vw, 30px);  // KPI / hero numbers
+
+  --lh-tight: 1.2;
+  --lh-base: 1.5;
+
+  // Spacing (4pt grid)
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+
+  // Component sizes
+  --control-h: clamp(24px, 23.35px + 0.182vw, 28px);
+  --hit-target: 24px;                 // WCAG 2.2 SC 2.5.8 minimum target size
+  --subtitle-h: calc(var(--fs-md) * 1.6);
+  // Vertical rhythm inside every view (shared by all panels):
+  // --section-gap, --section-title-gap, --item-gap: see _typography.scss
+  --subtitle-anchor-w: 4px;
+
+  // Dashboard layout: all view sizes derive from these variables (see types/style.global.ts).
+  --vh-full: 100vh;
+  --header-h: 62px; // Site nav bar (components/TopNav)
+  --gap: 12px;
+  --content-h: calc(var(--vh-full) - var(--header-h) - 2 * var(--gap));
+  --col-left: clamp(260px, 21vw, 440px);
+  --col-right: clamp(280px, 22vw, 460px);
+
+  --h-query: clamp(320px, 55vh, 640px);
+  --h-query-folded: var(--panel-header-h);
+  --h-grant: clamp(240px, calc(var(--col-left) + 36px), 44vh);
+  // "100%" = fill the flex slot given by the column (see App.scss)
+  --h-pi: 100%;
+  --h-main: 100%;
+  --h-impact-type: 100%;
+  --h-impact-entity: 100%;
+}
+
+@supports (height: 100dvh) {
+  :root { --vh-full: 100dvh; }
+}
+
+// Tablet landscape / small laptop (1024–1279): left column + main view on top,
+// the two right-hand views move below, side by side. Page scrolls vertically.
+@media (min-width: #{$breakpoint-md}) and (max-width: #{$breakpoint-lg - 1px}) {
+  :root {
+    --col-left: clamp(260px, 27vw, 320px);
+    --h-impact-type: clamp(320px, 50vh, 480px);
+    --h-impact-entity: clamp(320px, 50vh, 480px);
+  }
+}
+
+// Tablet portrait & phones (< 1024): single column, natural vertical scroll.
+@media (max-width: #{$breakpoint-md - 1px}) {
+  :root {
+    --gap: 12px;
+    --h-query: clamp(320px, 60vh, 600px);
+    --h-grant: clamp(300px, 90vw, 520px);
+    --h-pi: clamp(480px, 75vh, 720px);
+    --h-main: clamp(420px, 72vh, 900px);
+    --h-impact-type: clamp(360px, 65vh, 560px);
+    --h-impact-entity: clamp(360px, 65vh, 560px);
+  }
+}
+
+// Short laptop screens (e.g. 1366x768): tighten vertical chrome.
+@media (max-height: 800px) and (min-width: #{$breakpoint-lg}) {
+  :root {
+    --gap: 8px;
+    --h-grant: clamp(220px, calc(var(--col-left) + 20px), 40vh);
+  }
+}
+
+$system-sider: 450px;
+
+$brown-4: #b08968;
+$brown-5: #7f5539;
+$brown-6: #9c6644;
+$base-color: $brown-4; //  #B08968;
+$button-color: $brown-5; // #7F5539;
+
+// Global styles
+.flex {
+	display: flex;
+}
+
+.h-screen {
+	height: 100vh;
+}
+
+$panel-body-padding: var(--panel-pad-top) var(--panel-pad-x) var(--panel-pad-bottom);  // Even side gutter in every view (theme tokens)
+
+// View sizes
+$system-sider: 450px;
+
+// Colors
+$table-color: #434343;
+
+// Text roles (see _typography.scss)
+@import "typography";

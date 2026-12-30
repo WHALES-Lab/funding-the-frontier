@@ -1,0 +1,13 @@
+@import "../../../common/variables";
+
+.impact-entity-view{
+    padding: $panel-body-padding;
+    height: 100%;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    .direct-impact-entity-subview, .indirect-impact-entity-subview{
+      min-height: 100%;
+    }
+}
